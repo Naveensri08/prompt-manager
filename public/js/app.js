@@ -351,3 +351,30 @@ function setViewMode(mode) {
         btnGrid.classList.toggle('active', mode === 'grid');
     }
 }
+
+// Global Keyboard Shortcuts
+document.addEventListener('keydown', (e) => {
+    // CMD/CTRL + K to focus search
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            e.preventDefault();
+            searchInput.focus();
+        }
+    }
+    
+    // ESC to clear search or close modals
+    if (e.key === 'Escape') {
+        const activeModal = document.querySelector('.modal-overlay.active');
+        if (activeModal) {
+            activeModal.classList.remove('active');
+        } else {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput && document.activeElement === searchInput) {
+                searchInput.value = '';
+                searchInput.blur();
+                if (typeof loadPrompts === 'function') loadPrompts();
+            }
+        }
+    }
+});
