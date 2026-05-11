@@ -95,6 +95,31 @@ docker-compose up -d --build
 ```
 This will start both the Node.js backend and the Nginx reverse proxy.
 
+## 🤖 Model Context Protocol (MCP)
+
+This application includes a built-in MCP server, allowing AI agents (like Claude Desktop) to interact with your prompt library directly.
+
+### Available Tools
+
+- `list_prompts`: List all available prompts (with optional category filter).
+- `get_prompt`: Retrieve the full content of a prompt by ID or Title.
+- `search_prompts`: Search your library using keywords.
+
+### Configuration (Claude Desktop)
+
+Add the following to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "prompt-manager": {
+      "command": "node",
+      "args": ["/<path_to_project>/prompt-manager/src/mcp-server.js"]
+    }
+  }
+}
+```
+
 ## 🧪 Testing
 
 Run the test suite using Jest:
