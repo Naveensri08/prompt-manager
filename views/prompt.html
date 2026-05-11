@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>View - Prompt Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <div id="toast-placeholder"></div>
+
+    <div class="container mt-4">
+        <div class="flex justify-between items-center mb-4">
+            <h2 id="title">Loading...</h2>
+            <div>
+                <button id="btnFav" class="btn btn-secondary" onclick="toggleFavourite()">☆</button>
+                <button class="btn btn-secondary" onclick="editPrompt()">Edit</button>
+                <button class="btn btn-danger" onclick="deletePromptPrompt()">Delete</button>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <span id="category" class="pill" style="background-color: var(--border);">None</span>
+            <span id="type" class="pill text-secondary"></span>
+            <div id="tagsList" class="mt-4"></div>
+        </div>
+
+        <div id="variablesPanel" class="card mb-4 hidden">
+            <h3 class="mb-4">Fill Variables</h3>
+            <div id="variablesForm" class="flex-col gap-2"></div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="flex justify-between items-center mb-4 border-b pb-2">
+                <label class="toggle-switch hidden" id="previewToggleContainer">
+                    <input type="checkbox" id="previewToggle" onchange="togglePreview()">
+                    <span class="toggle-slider"></span>
+                    <span>Preview</span>
+                </label>
+                <button class="btn btn-primary ml-auto" onclick="copyContent()">Copy</button>
+            </div>
+            
+            <pre id="rawContent" class="body-text" style="white-space: pre-wrap; font-family: 'DM Mono', monospace;"></pre>
+            <div id="previewContent" class="body-text hidden"></div>
+        </div>
+
+        <div class="card">
+            <h3>Version History</h3>
+            <div id="versionsList" class="mt-4 flex-col gap-2 text-sm"></div>
+        </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div id="deleteModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Confirm Delete</h3>
+                <span class="modal-close" onclick="closeDeleteModal()">✕</span>
+            </div>
+            <p class="mb-4">Are you sure you want to delete this? This cannot be undone.</p>
+            <div class="flex gap-2">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/clipboard.js"></script>
+    <script src="/js/editor.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPartials().then(() => {
+                loadPromptDetails();
+            });
+        });
+    </script>
+</body>
+</html>

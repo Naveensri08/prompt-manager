@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: prompt-manager
+    ports:
+      - "3001:3000"
+    volumes:
+      - prompt_data:/app/data
+    environment:
+      - PORT=3000
+      - API_KEY=${API_KEY:-default_secret_key}
+      - DB_PATH=/app/data/prompt-manager.db
+      - NODE_ENV=production
+    restart: unless-stopped
+
+# Optional Nginx Proxy
+#  nginx:
+#    image: nginx:alpine
+#    container_name: prompt-manager-nginx
+#    ports:
+#      - "80:80"
+#      - "443:443"
+#    volumes:
+#      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+#      - ./nginx/certs:/etc/nginx/certs:ro
+#    depends_on:
+#      - app
+#    restart: unless-stopped
+
+volumes:
+  prompt_data:

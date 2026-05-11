@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Editor - Prompt Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <div id="toast-placeholder"></div>
+
+    <div class="container mt-4">
+        <h2 id="pageTitle" class="mb-4">Create New</h2>
+
+        <div class="form-group flex gap-2">
+            <button class="btn btn-primary" id="btnTypePrompt" onclick="setType('prompt')">Prompt</button>
+            <button class="btn btn-secondary" id="btnTypeContext" onclick="setType('context')">Context</button>
+        </div>
+
+        <form id="editorForm" onsubmit="saveItem(event)">
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="title" class="form-control" required>
+            </div>
+
+            <div class="form-group flex gap-2">
+                <select id="categoryId" class="form-control" style="flex: 1;">
+                    <option value="">No Category</option>
+                </select>
+                <select id="format" class="form-control" style="width: auto;">
+                    <option value="txt">TXT</option>
+                    <option value="md">MD</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="tagsGroup">
+                <label>Tags (comma separated)</label>
+                <input type="text" id="tags" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label class="flex justify-between items-center">
+                    <span>Body</span>
+                    <span id="charCount" class="text-secondary" style="font-size: 0.8rem;">0 chars</span>
+                </label>
+                <div id="dropZone" class="mb-2 hidden" style="border: 2px dashed var(--border); padding: 1rem; text-align: center; border-radius: 0.5rem; color: var(--text-secondary);">
+                    Drag & Drop .txt or .md file here
+                </div>
+                <textarea id="body" class="form-control" required oninput="handleBodyInput()"></textarea>
+            </div>
+
+            <div id="variablesPreview" class="form-group hidden">
+                <label>Detected Variables:</label>
+                <div id="varsList" class="flex flex-wrap"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Version Label (Optional)</label>
+                <input type="text" id="label" class="form-control" placeholder="e.g., Initial draft">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Save</button>
+        </form>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/editor.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPartials().then(() => {
+                initEditor();
+            });
+        });
+    </script>
+</body>
+</html>
