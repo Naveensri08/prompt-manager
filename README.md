@@ -9,6 +9,7 @@ A personal, mobile-first, full-stack Prompt & Context Management Tool designed t
 - **Organization:** Categorize and tag your prompts for easy retrieval.
 - **Search:** Built-in search functionality to quickly find the right prompt.
 - **Quick Copy:** One-click copy to clipboard for seamless workflow integration.
+- **Web Extension:** A dedicated Chrome/Edge extension to inject prompts directly into ChatGPT, Claude, and Gemini.
 
 ## 🛠 Tech Stack
 
@@ -21,6 +22,7 @@ A personal, mobile-first, full-stack Prompt & Context Management Tool designed t
 ## 📦 Project Structure
 
 ```text
+├── extension/           # Chrome/Edge Web Extension source
 ├── nginx/               # Nginx reverse proxy configuration
 ├── public/              # Static frontend assets (CSS, JS)
 ├── src/                 # Backend Node.js source code

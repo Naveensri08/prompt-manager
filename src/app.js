@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
 const path = require('path');
 const helmet = require('helmet');
 
@@ -8,6 +9,9 @@ const errorHandler = require('./middleware/errorHandler');
 const rateLimiter = require('./middleware/rateLimiter');
 
 const app = express();
+
+// Enable CORS
+app.use(cors());
 
 // Security and utility middlewares
 app.use(helmet({
