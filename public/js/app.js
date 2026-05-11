@@ -243,6 +243,35 @@ function filterCategory(id) {
 function openCategoriesModal() { document.getElementById('categoriesModal').classList.add('active'); }
 function closeCategoriesModal() { document.getElementById('categoriesModal').classList.remove('active'); }
 
+// Settings Modal
+function openSettingsModal() { 
+    document.getElementById('settingsModal').classList.add('active'); 
+}
+function closeSettingsModal() { 
+    document.getElementById('settingsModal').classList.remove('active');
+    document.getElementById('resetConfirmInput').value = '';
+}
+
+async function resetData() {
+    const input = document.getElementById('resetConfirmInput').value;
+    if (input !== 'RESET') {
+        showToast('Please type RESET in all caps to confirm', 'error');
+        return;
+    }
+
+    if (!confirm('Are you absolutely sure? All your data will be permanently deleted.')) return;
+
+    try {
+        await api.delete('/api/reset');
+        showToast('All data has been wiped');
+        closeSettingsModal();
+        loadCategories();
+        loadPrompts();
+    } catch (err) {
+        showToast('Reset failed', 'error');
+    }
+}
+
 async function createCategory() {
     const name = document.getElementById('newCategoryName').value;
     const color = document.getElementById('newCategoryColor').value;

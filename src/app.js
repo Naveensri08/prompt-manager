@@ -46,6 +46,7 @@ app.use('/api/search', require('./routes/search'));
 const promptsController = require('./controllers/promptsController');
 app.get('/api/export', promptsController.exportData);
 app.post('/api/import', promptsController.importData);
+app.delete('/api/reset', promptsController.resetData);
 
 // Serve HTML views
 app.use('/partials', express.static(path.join(__dirname, '..', 'views', 'partials')));

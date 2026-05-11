@@ -55,6 +55,40 @@
 
     <div id="card-placeholder"></div>
 
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Settings & Data</h3>
+                <span class="modal-close" onclick="closeSettingsModal()">✕</span>
+            </div>
+            
+            <div class="settings-section mb-4">
+                <h4>Data Management</h4>
+                <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 1rem;">Export your data as a JSON file or import a backup.</p>
+                <div class="flex gap-2">
+                    <button class="btn btn-secondary" style="flex: 1;" onclick="exportData()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                        Export Data
+                    </button>
+                    <button class="btn btn-secondary" style="flex: 1;" onclick="document.getElementById('importFile').click()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                        Import Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-section" style="border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem;">
+                <h4 style="color: var(--danger);">Danger Zone</h4>
+                <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 1rem;">Permanently delete all prompts, categories, and tags. This cannot be undone.</p>
+                <div class="form-group">
+                    <input type="text" id="resetConfirmInput" class="form-control" placeholder="Type RESET to confirm" style="margin-bottom: 0.8rem; border-color: var(--border);">
+                    <button class="btn btn-danger" style="width: 100%;" onclick="resetData()">Reset Everything</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Floating Action Button -->
     <button class="fab" onclick="openEditorModal()" title="Add New Prompt">
         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>

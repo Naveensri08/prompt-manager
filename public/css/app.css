@@ -22,7 +22,7 @@ body {
   background-color: var(--bg-dark);
   color: var(--text-primary);
   line-height: 1.5;
-  padding-bottom: 80px; /* Space for bottom nav */
+  padding-bottom: 2rem;
 }
 
 /* Typography */
@@ -56,35 +56,30 @@ a {
   z-index: 10;
 }
 
-/* Bottom Nav (Mobile) */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background-color: var(--bg-card);
-  border-top: 1px solid var(--border);
+.nav-links {
   display: flex;
-  justify-content: space-around;
-  padding: 0.5rem;
-  z-index: 100;
+  gap: 1rem;
 }
-.nav-item {
+.nav-link {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  background: none;
+  border: none;
   color: var(--text-secondary);
-  font-size: 0.75rem;
-  padding: 0.5rem;
-  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
   cursor: pointer;
+  transition: all 0.2s;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
 }
-.nav-item.active {
+.nav-link:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+}
+.nav-link.active {
   color: var(--accent);
-}
-.nav-item i {
-  font-size: 1.25rem;
-  margin-bottom: 0.25rem;
 }
 
 /* Search Bar */
@@ -298,7 +293,7 @@ textarea.form-control {
 /* Floating Action Button */
 .fab {
   position: fixed;
-  bottom: 80px; /* Above bottom nav */
+  bottom: 2rem;
   right: 1.5rem;
   width: 60px;
   height: 60px;

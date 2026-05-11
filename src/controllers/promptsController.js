@@ -232,6 +232,31 @@ exports.importData = (req, res) => {
     }
 };
 
+// Reset all data
+exports.resetData = (req, res) => {
+    try {
+        db.transaction(() => {
+            // Delete all data in order of dependency
+            db.prepare('DELETE FROM audit_log').run();
+            db.prepare('DELETE FROM versions').run();
+            db.prepare('DELETE FROM prompt_tags').run();
+            db.prepare('DELETE FROM tags').run();
+            db.prepare('DELETE FROM prompts').run();
+            db.prepare('DELETE FROM categories').run();
+            
+            // Clear FTS table explicitly if triggers don't handle total wipe
+            db.prepare('DELETE FROM prompts_fts').run();
+            
+            // Reset autoincrement counters
+            db.prepare('DELETE FROM sqlite_sequence').run();
+        })();
+        
+        res.json({ success: true, message: 'All data has been reset' });
+    } catch (error) {
+        res.status(500).json({ error: 'Reset failed: ' + error.message });
+    }
+};
+
 function handleTags(promptId, tags) {
     const insertTag = db.prepare('INSERT OR IGNORE INTO tags (name) VALUES (?)');
     const getTagId = db.prepare('SELECT id FROM tags WHERE name = ?');
