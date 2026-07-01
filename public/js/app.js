@@ -155,9 +155,8 @@ async function loadPrompts() {
     const grid = document.getElementById('card-container');
     if (!grid) return;
 
-    const isContext = document.getElementById('typeToggle').checked;
-    const type = isContext ? 'context' : 'prompt';
-    document.getElementById('typeLabel').textContent = isContext ? 'Contexts' : 'Prompts';
+    const typeFilter = document.getElementById('typeFilter');
+    const type = typeFilter ? typeFilter.value : 'all';
 
     const sort = document.getElementById('sortSelect').value;
 

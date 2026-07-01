@@ -13,9 +13,9 @@
     <div id="toast-placeholder"></div>
 
     <div class="container mt-4">
-        <div class="flex justify-between items-center mb-4">
-            <h2 id="title">Loading...</h2>
-            <div>
+        <div class="flex justify-between mb-4" style="align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+            <h2 id="title" style="word-break: break-word; margin: 0; padding-top: 4px; flex: 1; min-width: 200px;">Loading...</h2>
+            <div class="flex gap-2" style="flex-shrink: 0;">
                 <button id="btnFav" class="btn btn-secondary" onclick="toggleFavourite()">☆</button>
                 <button class="btn btn-secondary" onclick="editPrompt()">Edit</button>
                 <button class="btn btn-danger" onclick="deletePromptPrompt()">Delete</button>

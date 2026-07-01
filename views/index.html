@@ -22,11 +22,11 @@
         </div>
 
         <div class="flex justify-between items-center mb-4">
-            <label class="toggle-switch">
-                <input type="checkbox" id="typeToggle" onchange="loadPrompts()">
-                <span class="toggle-slider"></span>
-                <span id="typeLabel">Prompts</span>
-            </label>
+            <select id="typeFilter" class="form-control" style="width: auto; height: 38px; padding-top: 0; padding-bottom: 0;" onchange="loadPrompts()">
+                <option value="all">All Items</option>
+                <option value="prompt">Prompts</option>
+                <option value="context">Contexts</option>
+            </select>
 
             <div class="flex items-center gap-2">
                 <div class="view-toggles flex" style="height: 38px; background: var(--bg-dark); border-radius: 0.25rem; overflow: hidden; border: 1px solid var(--border);">

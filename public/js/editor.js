@@ -10,6 +10,8 @@ async function openEditorModal(id = null) {
     const modal = document.getElementById('editorModal');
     const pageTitle = document.getElementById('pageTitle');
     
+    setupDropZone();
+    
     if (id) {
         pageTitle.textContent = 'Edit Item';
         try {
@@ -47,28 +49,7 @@ function closeEditorModal() {
 async function initEditor() {
     await loadCategories();
     
-    // File drop handling
-    const dropZone = document.getElementById('dropZone');
-    const bodyTextarea = document.getElementById('body');
-    
-    if (dropZone) {
-        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.borderColor = 'var(--accent)'; });
-        dropZone.addEventListener('dragleave', e => { e.preventDefault(); dropZone.style.borderColor = 'var(--border)'; });
-        dropZone.addEventListener('drop', e => {
-            e.preventDefault();
-            dropZone.style.borderColor = 'var(--border)';
-            const file = e.dataTransfer.files[0];
-            if (!file) return;
-            
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                bodyTextarea.value = e.target.result;
-                handleBodyInput();
-                document.getElementById('format').value = file.name.endsWith('.md') ? 'md' : 'txt';
-            };
-            reader.readAsText(file);
-        });
-    }
+    setupDropZone();
 
     if (promptId) {
         document.getElementById('pageTitle').textContent = 'Edit Item';
@@ -86,6 +67,35 @@ async function initEditor() {
         }
     } else {
         setType('prompt');
+    }
+}
+
+function setupDropZone() {
+    const dropZone = document.getElementById('dropZone');
+    const bodyTextarea = document.getElementById('body');
+    
+    if (dropZone && !dropZone.dataset.initialized) {
+        dropZone.dataset.initialized = 'true';
+        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.borderColor = 'var(--accent)'; });
+        dropZone.addEventListener('dragleave', e => { e.preventDefault(); dropZone.style.borderColor = 'var(--border)'; });
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropZone.style.borderColor = 'var(--border)';
+            const file = e.dataTransfer.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                bodyTextarea.value = e.target.result;
+                handleBodyInput();
+                
+                const formatSelect = document.getElementById('format');
+                if (formatSelect) {
+                    formatSelect.value = file.name.endsWith('.md') ? 'md' : 'txt';
+                }
+            };
+            reader.readAsText(file);
+        });
     }
 }
 

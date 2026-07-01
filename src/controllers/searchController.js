@@ -5,6 +5,9 @@ exports.search = (req, res) => {
     if (!q) return res.json([]);
 
     try {
+        // Support partial matches by appending * to each search term
+        const ftsQuery = q.trim().split(/\s+/).map(term => `"${term.replace(/"/g, '')}"*`).join(' AND ');
+
         const results = db.prepare(`
             SELECT p.id, p.title, p.type, p.format,
             snippet(prompts_fts, 1, '<b>', '</b>', '...', 10) as snippet
@@ -13,7 +16,7 @@ exports.search = (req, res) => {
             WHERE prompts_fts MATCH ?
             ORDER BY rank
             LIMIT 20
-        `).all(q);
+        `).all(ftsQuery);
 
         res.json(results);
     } catch (err) {

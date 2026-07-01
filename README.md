@@ -63,10 +63,17 @@ A personal, mobile-first, full-stack Prompt & Context Management Tool designed t
 
    If you wish to secure your application, change the `API_KEY` in your `.env` file to a random string (e.g., generate one by running `openssl rand -hex 32` in your terminal). 
    
-   *Important:* If you change this key, you must also update the frontend. Open your browser's Developer Tools Console while on the app page and run:
-   ```javascript
-   localStorage.setItem('apiKey', 'YOUR_NEW_KEY_HERE')
-   ```
+   *Important:* If you change this key, you must also update the frontend:
+   1. Open the application in your browser (e.g., `http://localhost:3000`).
+   2. Open the browser developer console:
+      - **macOS:** Press `Cmd + Option + J` (or right-click anywhere, select **Inspect**, and click the **Console** tab).
+      - **Windows/Linux:** Press `Ctrl + Shift + J` or `F12`.
+   3. Paste and run the following command (replace `'YOUR_NEW_KEY_HERE'` with your actual API key):
+      ```javascript
+      localStorage.setItem('apiKey', 'YOUR_NEW_KEY_HERE')
+      ```
+   4. Refresh the page (`Cmd + R` or `Ctrl + R`) to load prompts and categories.
+
 3. **Database Setup:**
    Run the migration to create the necessary tables, and optionally seed it with initial data:
    ```bash
